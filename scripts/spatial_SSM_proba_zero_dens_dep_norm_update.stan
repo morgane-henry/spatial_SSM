@@ -13,12 +13,8 @@ data {
   real bound1; // upper bound to constrain the latent space
 
   int<lower=1> nb_init_cell; // number of starting cells (initialized as non-zero)
-  //vector<lower=0>[nb_init_cell] init_cell; // vector that contains the starting cell index REAL NOT OK FOR INDEXING
   array[nb_init_cell] int<lower=0> init_cell; // vector that contains the starting cell index
   array[n_times, n_cells] int<lower=0> idx; //martix of indices for k
-
- // real<lower=0> p_shape;
- // real<lower=0> p_scale;
 
 }
 
@@ -66,7 +62,7 @@ model {
   for (t in 2:n_times) {
     vector[n_cells] imm_sum = rep_vector(0, n_cells); // reset every t
 
-    // --- Pass 1: every source cell p_src sends immigrants to its j neighbours ---
+    // every source cell p_src sends immigrants to its j neighbours ---
     for (p_src in 1:n_cells) {
       for (j in 1:total_neigh) {
         int pos = m_nghbr[p_src, j];  // receiving cell in neighbour-slot j of source p_src
@@ -78,7 +74,7 @@ model {
       }
     }
 
-    // --- Pass 2: each receiving cell p uses its now-complete imm_sum ---
+    // each receiving cell p uses its now-complete imm_sum ---
     for (p in 1:n_cells) {
       real T1 = T1_vec[p];
       real expected_N;
