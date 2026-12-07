@@ -1,4 +1,4 @@
-### This script contains the functions useful for "spatial_SSM_proba_zero.Stan" 
+### This script contains the functions useful for "spatial_SSM_proba_zero[..].Stan" 
 ### and the pre-processing steps in R
 
 
